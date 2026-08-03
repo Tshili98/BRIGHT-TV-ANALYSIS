@@ -1,0 +1,119 @@
+select * from `brightv`.`analysis`.`_bright_tv_dataset_1` limit 1000;
+---------------------------------------------------------------------
+SELECT 
+Gender, COUNT(*) AS TOTAL
+FROM
+`brightv`.`analysis`.`_bright_tv_dataset_1`
+GROUP BY GENDER
+ORDER BY TOTAL DESC;
+-----------------------------------------------------------------------brightv.analysis.bright_tv_viewership
+SELECT
+CASE
+WHEN GENDER = 'NONE' THEN' Unknown'
+ELSE gender
+END AS gender 
+FROM `brightv`.`analysis`.`_bright_tv_dataset_1`;
+-------------------------------------------------------------------------
+SELECT DISTINCT province
+from
+`brightv`.`analysis`.`_bright_tv_dataset_1`;
+-------------------------------------------------------------------------
+select 
+case 
+when province = 'NONE' THEN' UNKNOWN'
+WHEN Province IS NULL THEN 'UNKNOWN'
+ELSE Province
+END AS PROVINCE
+from `brightv`.`analysis`.`_bright_tv_dataset_1`;
+--------------------------------------------------------------------------
+SELECT
+CASE
+WHEN Race = 'NONE' THEN 'UNKNOWN'
+WHEN Race is NULL THEN 'UNKNOWN'
+ELSE RACE
+END AS RACE
+FROM 
+`brightv`.`analysis`.`_bright_tv_dataset_1`;
+--------------------------------------------------------------------------
+SELECT
+CASE
+WHEN userid IS NULL THEN 0
+ELSE userid
+END AS userid
+FROM
+`brightv`.`analysis`.`_bright_tv_dataset_1`;
+-------------------------------------------------------------------------
+SELECT COUNT(DISTINCT userid) AS subs,
+CASE
+WHEN age = 0 THEN 'INFANTS'
+WHEN age BETWEEN 1 AND 12 THEN 'kids'
+WHEN age BETWEEN 13 AND 19 THEN 'TEENAGER'
+WHEN age BETWEEN 20 AND 35 THEN 'YOUTH'
+WHEN age BETWEEN 36 AND 50 THEN 'ADULT'
+WHEN age BETWEEN 51 AND 65 THEN 'ELDER'
+WHEN age >65 THEN 'PENSIONER'
+END AS age_groups
+FROM
+`brightv`.`analysis`.`_bright_tv_dataset_1`
+GROUP BY age_groups;
+------------------------------------------------------------------------
+WITH cleaned_data AS (SELECT
+CASE
+WHEN Gender = 'NONE' THEN
+'Unknown'
+ELSE Gender
+END AS Gender,
+case
+ WHEN province = 'NONE' THEN
+ 'Unknown' 
+ WHEN Province IS NULL THEN 
+ 'UNKNOWN'
+ ELSE Province
+ END AS Province,
+ CASE
+ WHEN Race ='NONE' THEN
+ 'Unknown'
+ WHEN Race IS NULL THEN
+ 'Unknown'
+ ELSE Race
+ END AS Race,
+ CASE
+ WHEN userid IS NULL THEN 0
+ ELSE userid
+ END AS userid,
+ CASE
+ WHEN age = 0 THEN 'INFANTS' 
+ WHEN age BETWEEN 1 AND 12 THEN 'KIDS'
+ WHEN age BETWEEN  13 AND 19 THEN 'TEENAGER'
+ WHEN age BETWEEN 20 AND 35 THEN 'YOUTH'
+ WHEN age BETWEEN 36 AND 50 THEN 'ADULT'
+ WHEN age BETWEEN 51 AND 65 THEN 'ELDER'
+ WHEN age > 65 THEN 'PENSIONERS'
+ END AS age_groups
+ FROM
+ `brightv`.`analysis`.`_bright_tv_dataset_1`)
+SELECT *
+FROM cleaned_data;
+---------------------------------------------------------------
+SELECT
+COUNT(*) AS total_rows,
+COUNT(*) AS emaila_not_null,
+SUM(CASE WHEN email IS NULL THEN 1 ELSE 0 END) AS null_emails,
+SUM(CASE WHEN email = 'NONE' THEN 
+1 ELSE 0 END) AS none_emails
+FROM 
+`brightv`.`analysis`.`_bright_tv_dataset_1`;
+---------------------------------------------------------------------
+SELECT
+CASE
+WHEN `Social Media Handle` = 'NONE' THEN 'Unknown'
+WHEN `Social Media Handle` IS NULL THEN 'Uknown'
+ELSE `Social Media Handle`
+END AS Social_Media_Handle
+from `brightv`.`analysis`.`_bright_tv_dataset_1`;
+-------------------------------------------------------------------------
+SELECT *
+FROM
+brightv.analysis.bright_tv_viewership
+limit 1000;
+--------------------------------------------------------------------------
